@@ -1,0 +1,26 @@
+name: datapulse-dev
+
+services:
+  workspace:
+    build:
+      context: .
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/datapulse:cached
+    environment:
+      DB_HOST: database
+      POSTGRES_USER: datapulse
+      POSTGRES_PASSWORD: datapulse_local_only
+    depends_on:
+      - database
+
+  database:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: datapulse
+      POSTGRES_PASSWORD: datapulse_local_only
+    volumes:
+      - database-data:/var/lib/postgresql
+
+volumes:
+  database-data:
